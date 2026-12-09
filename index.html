@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MetodologíaSocial | Orientador metodológico</title>
+<style>
+:root{--blue:#2563eb;--sky:#eaf4ff;--navy:#17345c;--pink:#fce7f3;--lilac:#f2eaff;--ink:#243047;--muted:#667085;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#edf7ff,#fff7fc 55%,#f4efff);min-height:100vh}
+header{text-align:center;padding:38px 18px 24px} .mark{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:22px;background:linear-gradient(135deg,#9edcff,#d8c4ff);font-size:32px;box-shadow:0 8px 22px #94a3b833}
+h1{margin:14px 0 8px;color:var(--navy);font-size:clamp(28px,5vw,42px)}header p{max-width:700px;margin:auto;color:var(--muted);line-height:1.6}
+main{width:min(920px,92%);margin:0 auto 36px}.panel{background:#ffffffeb;border:1px solid #e4eaf4;border-radius:24px;padding:clamp(18px,4vw,32px);box-shadow:0 18px 55px #27446a12}
+label{display:block;font-weight:700;margin:18px 0 8px}textarea,select,input{width:100%;border:1px solid #d7dfec;border-radius:13px;padding:13px 14px;font:inherit;background:white;color:var(--ink)}textarea{min-height:105px;resize:vertical}small{color:var(--muted);line-height:1.5}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.choice{border:1px solid #dbe4f0;border-radius:13px;padding:12px;background:#fff;cursor:pointer}.choice:has(input:checked){border-color:var(--blue);background:#eff6ff}.choice input{width:auto;margin-right:7px}
+button{border:0;border-radius:14px;padding:14px 20px;background:linear-gradient(90deg,#2563eb,#7c3aed);color:white;font-weight:800;font-size:16px;cursor:pointer;margin-top:22px;width:100%}button:hover{filter:brightness(1.05)}
+#result{display:none;margin-top:22px}.result-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.tag{background:#e7f5ee;color:#176344;border-radius:30px;padding:7px 12px;font-size:13px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}.tile{background:#f7faff;border:1px solid #e5edf8;border-radius:16px;padding:15px}.tile b{display:block;color:#24518c;margin-bottom:7px}.tile p{margin:0;line-height:1.5}.note{background:#fff4fb;border-left:4px solid #e879b4;padding:14px;border-radius:10px;line-height:1.55}.result-list{line-height:1.8}.footer{text-align:center;color:var(--muted);font-size:13px;padding:0 15px 28px}
+</style>
+</head>
+<body>
+<header>
+<div class="mark" aria-hidden="true">📚</div>
+<h1>MetodologíaSocial</h1>
+<p>Orientador inteligente para tu investigación universitaria.<br>Explora una posible metodología a partir de tu tema y propósito de estudio.</p>
+</header>
+<main>
+<section class="panel">
+<h2>Cuéntanos sobre tu investigación</h2>
+<p><small>Completa los campos para recibir una orientación inicial. No reemplaza la revisión de tu asesor/a.</small></p>
+<form id="form">
+<label for="topic">Tema o título provisional *</label>
+<textarea id="topic" required placeholder="Ej. Experiencias de estudiantes foráneos durante su adaptación a la vida universitaria..."></textarea>
+<label for="objective">Objetivo general (si lo tienes)</label>
+<textarea id="objective" placeholder="Ej. Comprender las experiencias de adaptación..."></textarea>
+<label>¿Qué deseas conocer principalmente?</label>
+<div class="choices">
+<label class="choice"><input type="radio" name="purpose" value="experiences" checked>Experiencias y significados</label>
+<label class="choice"><input type="radio" name="purpose" value="describe">Características o situación</label>
+<label class="choice"><input type="radio" name="purpose" value="relationship">Relación entre variables</label>
+<label class="choice"><input type="radio" name="purpose" value="causes">Factores o causas</label>
+<label class="choice"><input type="radio" name="purpose" value="measure">Medir o comparar</label>
+<label class="choice"><input type="radio" name="purpose" value="solution">Diseñar/mejorar una intervención</label>
+</div>
+<label for="data">¿Qué datos piensas recoger?</label>
+<select id="data">
+<option value="unsure">Todavía no lo sé</option>
+<option value="words">Entrevistas, relatos, observaciones</option>
+<option value="numbers">Encuestas, escalas o datos numéricos</option>
+<option value="both">Datos cualitativos y cuantitativos</option>
+</select>
+<button type="submit">✨ Orientar mi metodología</button>
+</form>
+<section id="result" aria-live="polite">
+<hr style="border:0;border-top:1px solid #e5eaf2;margin:25px 0">
+<div class="result-head"><h2 style="margin:0">Tu orientación metodológica</h2><span class="tag">Propuesta inicial</span></div>
+<div class="grid">
+<div class="tile"><b>Enfoque</b><p id="approach"></p></div>
+<div class="tile"><b>Tipo</b><p id="type"></p></div>
+<div class="tile"><b>Nivel / alcance</b><p id="level"></p></div>
+<div class="tile"><b>Diseño posible</b><p id="design"></p></div>
+</div>
+<div class="tile"><b>¿Por qué podría corresponder?</b><p id="why"></p></div>
+<div class="grid">
+<div class="tile"><b>Técnicas sugeridas</b><ul class="result-list" id="techniques"></ul></div>
+<div class="tile"><b>Instrumentos sugeridos</b><ul class="result-list" id="instruments"></ul></div>
+</div>
+<div class="note"><b>Importante:</b> esta herramienta brinda orientación académica preliminar. La metodología definitiva debe ser coherente con tu problema, objetivos, preguntas, marco teórico y las indicaciones de tu docente o asesor.</div>
+<button type="button" id="copy">Copiar resultado</button>
+</section>
+</section>
+</main>
+<div class="footer">MetodologíaSocial · Herramienta educativa de orientación metodológica</div>
+<script>
+const $=id=>document.getElementById(id);
+function list(id,items){$(id).innerHTML=items.map(x=>'<li>'+x+'</li>').join('')}
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const topic=$('topic').value.trim(), objective=$('objective').value.trim();
+ const purpose=document.querySelector('input[name="purpose"]:checked').value, data=$('data').value;
+ let approach='Cualitativo',level='Descriptivo / exploratorio',design='Estudio de caso o diseño fenomenológico',tech=['Entrevista semiestructurada','Observación','Análisis documental'],inst=['Guía de entrevista','Ficha de observación','Ficha de análisis documental'],why='El tema parece orientarse a comprender o caracterizar un fenómeno social. Revisa tus objetivos para precisar el alcance.';
+ if(data==='numbers'||purpose==='relationship'||purpose==='measure'){approach='Cuantitativo';tech=['Encuesta','Análisis de datos'];inst=['Cuestionario','Ficha de registro'];design='No experimental; transversal o longitudinal según el tiempo de medición';level=purpose==='relationship'?'Correlacional':purpose==='causes'?'Explicativo (si el diseño permite analizar explicaciones)':'Descriptivo';why='La opción cuantitativa resulta pertinente si deseas medir variables, comparar resultados o analizar asociaciones mediante datos numéricos.'}
+ if(data==='both'){approach='Mixto';tech=['Encuesta y entrevista','Integración de resultados'];inst=['Cuestionario','Guía de entrevista'];design='Diseño mixto convergente o secuencial';why='El enfoque mixto puede ser útil si necesitas combinar mediciones con relatos o percepciones para ampliar la comprensión.'}
+ if(purpose==='experiences'&&data!=='numbers'){level='Exploratorio / descriptivo';design='Fenomenológico (si estudias experiencias vividas)';why='Tu interés principal son las experiencias y significados de las personas; por ello, un enfoque cualitativo puede permitir comprender sus perspectivas.'}
+ if(purpose==='solution'){approach=data==='both'?'Mixto':approach;level='Aplicado; alcance a precisar';design='Investigación-acción o diseño de propuesta, según el objetivo y la implementación';why='Si buscas proponer o mejorar una respuesta a un problema, puede orientarse a una investigación aplicada. Implementar y evaluar la intervención requiere un diseño específico.'}
+ $('approach').textContent=approach;$('type').textContent=purpose==='solution'?'Aplicada (posible)': 'Básica o aplicada: depende de la finalidad';$('level').textContent=level;$('design').textContent=design;$('why').textContent=why;
+ list('techniques',tech);list('instruments',inst);$('result').style.display='block';$('result').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('copy').addEventListener('click',async()=>{
+ const txt=['MetodologíaSocial – Orientación metodológica','Tema: '+$('topic').value,'Enfoque: '+$('approach').textContent,'Tipo: '+$('type').textContent,'Nivel: '+$('level').textContent,'Diseño: '+$('design').textContent,'Justificación: '+$('why').textContent,'Técnicas: '+$('techniques').innerText,'Instrumentos: '+$('instruments').innerText,'Nota: orientación preliminar; confirmar con asesoría académica.'].join('\\n');
+ try{await navigator.clipboard.writeText(txt);$('copy').textContent='¡Resultado copiado!'}catch(e){alert(txt)}
+});
+</script>
+</body>
+</html>
